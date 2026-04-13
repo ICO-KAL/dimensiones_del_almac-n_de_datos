@@ -81,7 +81,7 @@ def main() -> None:
 	poblar_dimensiones(STAGING_ENGINE, conn_analitica)
 	poblar_hechos(STAGING_ENGINE, conn_analitica)
 	validar_carga(conn_analitica)
-	reporte_ventas_por_cliente(conn_analitica)
+	reporte_ventas_por_cliente(conn_analitica, ANALITICA_ENGINE)
 	print("\n=== FIN CARGA ANALÍTICA ===")
 
 

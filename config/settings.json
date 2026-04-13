@@ -5,14 +5,14 @@
     "temp_output_dir": "staging/temp"
   },
   "database": {
-    "server": "LAPTOP-L44SRLPQ\\SQLEXPRESS", // Cambia esto por tu servidor SQL Server
+    "server": "LAPTOP-L44SRLPQ\\SQLEXPRESS",
     "database": "ProcesoETLDB",
     "driver": "ODBC Driver 17 for SQL Server",
     "trusted_connection": true,
     "encrypt": true,
     "trust_server_certificate": true,
-    "username_env": "ETL_DB_USER", // Variable de entorno para el usuario de la base de datos
-    "password_env": "ETL_DB_PASSWORD" // Variable de entorno para la contraseña de la base de datos
+    "username_env": "ETL_DB_USER",
+    "password_env": "ETL_DB_PASSWORD"
   },
   "sources": {
     "csv": {

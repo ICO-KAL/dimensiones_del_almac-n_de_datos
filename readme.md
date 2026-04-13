@@ -1,93 +1,187 @@
-# Sistema ETL y Base de Datos Analítica
+# Sistema ETL y Carga de Data Warehouse
 
 ## Descripción
 
-Este proyecto implementa un sistema **ETL (Extract, Transform, Load)** desarrollado en **Python**, cuyo objetivo es integrar datos provenientes de diferentes fuentes, almacenarlos en una capa de **staging** y cargarlos posteriormente en una **base de datos analítica** para su análisis y visualización.
+Este proyecto implementa un proceso ETL (Extract, Transform, Load) en Python para integrar datos desde múltiples fuentes, almacenarlos en staging y cargarlos en un Data Warehouse analítico en SQL Server.
 
-El sistema permite procesar datos provenientes de:
+Fuentes soportadas:
 
-- Archivos CSV  
-- Bases de datos relacionales (SQL Server)  
-- APIs REST  
+- Archivos CSV
+- Base de datos relacional (SQL Server)
+- API REST
 
-Los datos procesados pueden visualizarse mediante un **dashboard web**.
+El objetivo es asegurar calidad de datos, carga incremental y trazabilidad de cambios para análisis de negocio.
 
----
+## Arquitectura general
 
-# Arquitectura del Sistema
+El sistema separa responsabilidades por capas:
 
-El flujo general del sistema es el siguiente:
+1. Extracción: obtiene datos desde CSV, SQL y API.
+2. Staging: persiste datos crudos en tablas `Stg*` con metadatos de lote.
+3. Transformación: limpia, estandariza y convierte tipos.
+4. Carga dimensional y de hechos: inserta/actualiza en la base analítica.
+5. Validación y reporte: verifica conteos y genera salida de ventas por cliente.
 
-1. Extracción de datos desde diferentes fuentes.
-2. Procesamiento mediante el servicio ETL.
-3. Almacenamiento temporal en tablas de staging.
-4. Carga de datos en la base de datos analítica.
-5. Visualización de información mediante un dashboard.
+## Flujo del Data Warehouse
 
-Flujo simplificado:
+### Flujo funcional
 
-Fuentes de Datos → ETL Worker → Staging → Base Analítica → Dashboard
+`Fuentes (CSV / SQL / API) -> ETL Worker -> Staging (ProcesoETLDB) -> Capa Dimensional y Hechos (AnaliticaVentas) -> Consultas / Dashboard`
 
----
+### Flujo técnico detallado
 
-# Estructura del Proyecto
+1. `Proceso.py` carga configuración y ejecuta `EtlWorkerService`.
+2. Los extractores (`CsvExtractor`, `DatabaseExtractor`, `ApiExtractor`) extraen datasets.
+3. `StagingDataLoader` guarda los registros en `StgCsvExtract`, `StgDbExtract`, `StgApiExtract`.
+4. Se registran métricas por lote en `ExtractionAudit`.
+5. `poblar_dimensiones()` procesa staging y carga dimensiones con control incremental.
+6. `poblar_hechos()` construye y carga hechos respetando relaciones y llaves naturales.
+7. `validar_carga()` verifica volumen cargado por tabla.
+8. `reporte_ventas_por_cliente()` consulta resultados agregados.
 
-El proyecto está organizado en módulos para facilitar su mantenimiento y escalabilidad.
+### Diagrama de flujo DW
 
----
+```mermaid
+flowchart LR
+        A[CSV] --> D[ETL Worker]
+        B[SQL Server Operacional] --> D
+        C[API REST] --> D
 
-# Componentes Principales
+        D --> E[Staging - ProcesoETLDB]
+        E --> F[Transformación y Reglas de Calidad]
+        F --> G[Dimensiones - AnaliticaVentas]
+        F --> H[Hechos - AnaliticaVentas]
+        G --> I[Consultas Analíticas]
+        H --> I
+```
 
-### CsvExtractor
-Extrae datos desde archivos CSV utilizando **pandas**.
+## Bases de datos utilizadas
 
-### DatabaseExtractor
-Obtiene datos desde bases de datos relacionales usando **SQLAlchemy y pyodbc**.
+- `ProcesoETLDB`: base operativa y staging.
+- `AnaliticaVentas`: base analítica (Data Warehouse).
 
-### ApiExtractor
-Consume datos desde **APIs REST** utilizando solicitudes HTTP.
+## Componentes principales
 
-### StagingDataLoader
-Carga los datos extraídos en tablas staging y archivos temporales.
+### `Proceso.py`
 
-### LoggerService
-Registra logs, errores y métricas del proceso ETL.
+Punto de entrada del sistema. Orquesta la ejecución de extracción y carga analítica.
 
-### EtlWorkerService
-Orquesta la ejecución del proceso ETL y ejecuta los extractores en paralelo.
+### `EtlWorkerService`
 
----
-# Instalacion y Ejecusion
+Gestiona la ejecución de extractores en paralelo y delega persistencia en staging.
+
+### `CsvExtractor`
+
+Extrae datos desde archivos CSV usando `pandas`.
+
+### `DatabaseExtractor`
+
+Ejecuta consultas SQL sobre la base operacional mediante `SQLAlchemy`.
+
+### `ApiExtractor`
+
+Consume endpoints REST para incorporar datos externos.
+
+### `StagingDataLoader`
+
+Inserta datos en tablas de staging y guarda métricas de extracción.
+
+### `analitica_loader.py`
+
+Implementa la carga de dimensiones y hechos en `AnaliticaVentas`, incluyendo:
+
+- Incremental por watermark (`ETL_DimensionWatermark`)
+- Limpieza y estandarización
+- SCD Tipo 1 y SCD Tipo 2 para clientes
+
+## Modelo de carga dimensional
+
+### Dimensiones principales
+
+- `DimClientes` (estado actual)
+- `DimClientesSCD2` (historial: `StartDate`, `EndDate`, `IsCurrent`)
+- `DimProductos`
+- `DimFechas`
+- `DimEstadosPedido`
+
+### Hechos principales
+
+- `FactPedidos`
+- `FactDetallesPedido`
+- `FactVentas`
+- `FactFacturacion`
+
+## Reglas ETL implementadas
+
+- Carga incremental por `ExtractedAt`.
+- Lookup por llave de negocio.
+- Limpieza de nulos con valores por defecto (`Desconocido`, `N/A`).
+- Estandarización de texto (por ejemplo, ciudad y país en mayúsculas).
+- Conversión segura de tipos (`int`, `float`, `date`).
+- Control de duplicados funcionales en hechos.
+
+## Estructura del proyecto
+
+```text
+ProcesoEtl/
+    Proceso.py
+    config/
+        settings.json
+    src/
+        core/
+        extractors/
+        services/
+    csv/
+    bs/
+    analitica/
+    staging/
+```
+
+## Requisitos
+
+- Python 3.10+
+- SQL Server
+- ODBC Driver 17 for SQL Server
+
+Dependencias principales:
+
+- pandas
+- SQLAlchemy
+- pyodbc
+- httpx
+
+## Instalación y ejecución
+
+```bash
 pip install -r requirements.txt
 python Proceso.py
+```
 
-# Base de Datos Analítica
+## Validación de carga
 
-La base de datos analítica almacena los datos procesados por el ETL y permite realizar consultas para análisis.
+Al finalizar el proceso, se imprime conteo de registros para:
 
-Ejemplo de tabla analítica:
+- `DimClientes`
+- `DimClientesSCD2`
+- `DimProductos`
+- `DimFechas`
+- `DimEstadosPedido`
+- `FactPedidos`
+- `FactVentas`
+- `FactDetallesPedido`
+- `FactFacturacion`
 
-```sql
-CREATE TABLE ventas_analitica (
-    id INTEGER PRIMARY KEY,
-    fecha DATE,
-    cliente TEXT,
-    producto TEXT,
-    cantidad INTEGER,
-    total REAL
-);
+## Notas técnicas
 
-SELECT cliente, SUM(total) AS total_ventas
-FROM ventas_analitica
-GROUP BY cliente;
+- Para lecturas con `pandas.read_sql` se utiliza `SQLAlchemy Engine`.
+- Para operaciones DDL/DML directas se mantiene `pyodbc`.
+- Esta combinación evita warnings de compatibilidad y mantiene control transaccional.
 
-import streamlit as st
-import sqlite3
-import pandas as pd
+## Próximas mejoras sugeridas
 
-conn = sqlite3.connect('analitica/analitica.db')
-df = pd.read_sql_query('SELECT * FROM ventas_analitica', conn)
-
-st.dataframe(df)
+- Migrar todas las dimensiones a surrogate key explícita.
+- Fortalecer modelo estrella con llaves sustitutas de extremo a extremo.
+- Incorporar pruebas automáticas de calidad de datos.
+- Integrar orquestación programada (por ejemplo, Airflow o jobs de SQL Server).
 
 

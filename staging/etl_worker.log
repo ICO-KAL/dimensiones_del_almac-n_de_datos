@@ -641,3 +641,174 @@
 2026-03-17 17:11:08 | INFO | EtlWorkerService | Total de filas extraidas: 112661
 2026-03-17 17:11:08 | INFO | EtlWorkerService | Errores detectados: 0
 2026-03-17 17:11:08 | INFO | EtlWorkerService | === Fin Worker ETL (batch=959dacc7-1985-4229-a584-4851285a790f) ===
+2026-03-19 17:18:34 | INFO | EtlWorkerService | Configuracion cargada desde C:\Users\kalco\OneDrive\Documents\Electiva 1 y 2\ProcesoEtl\config\settings.json
+2026-03-19 17:18:34 | INFO | EtlWorkerService | Base de datos objetivo: ProcesoETLDB
+2026-03-19 17:18:34 | INFO | EtlWorkerService | === Inicio Worker ETL (batch=1aa1f452-ce3a-460b-a844-a8a2c9e001bb) ===
+2026-03-19 17:18:36 | INFO | EtlWorkerService | [SQL] Lotes ejecutados: 10/28
+2026-03-19 17:18:37 | INFO | EtlWorkerService | [SQL] Lotes ejecutados: 20/28
+2026-03-19 17:18:38 | INFO | EtlWorkerService | [SQL] Esquema aplicado correctamente en la base ProcesoETLDB.
+2026-03-19 17:18:40 | INFO | EtlWorkerService | [DataLoader] Tablas staging y auditoria limpiadas.
+2026-03-19 17:18:40 | INFO | EtlWorkerService | [CsvExtractor] Archivo customers.csv extraido con 5000 filas.
+2026-03-19 17:18:40 | INFO | EtlWorkerService | [CsvExtractor] Archivo products.csv extraido con 2000 filas.
+2026-03-19 17:18:40 | INFO | EtlWorkerService | [CsvExtractor] Archivo orders.csv extraido con 20000 filas.
+2026-03-19 17:18:40 | INFO | EtlWorkerService | [CsvExtractor] Archivo order_details.csv extraido con 60161 filas.
+2026-03-19 17:18:41 | INFO | EtlWorkerService | [ApiExtractor] Endpoint /comments extrajo 500 filas.
+2026-03-19 17:19:19 | INFO | EtlWorkerService | [DatabaseExtractor] Query orders_overview extrajo 20000 filas.
+2026-03-19 17:19:21 | INFO | EtlWorkerService | [DatabaseExtractor] Query customer_activity extrajo 5000 filas.
+2026-03-19 17:19:21 | INFO | EtlWorkerService | [DataLoader] Archivos temporales generados: 7
+2026-03-19 17:19:34 | INFO | EtlWorkerService | [DataLoader] 5000 filas cargadas en dbo.StgCsvExtract.
+2026-03-19 17:19:37 | INFO | EtlWorkerService | [DataLoader] 2000 filas cargadas en dbo.StgCsvExtract.
+2026-03-19 17:20:45 | INFO | EtlWorkerService | [DataLoader] 20000 filas cargadas en dbo.StgCsvExtract.
+2026-03-21 11:45:54 | INFO | EtlWorkerService | Configuracion cargada desde C:\Users\kalco\OneDrive\Documents\Electiva 1 y 2\ProcesoEtl\config\settings.json
+2026-03-21 11:45:54 | INFO | EtlWorkerService | Base de datos objetivo: ProcesoETLDB
+2026-03-21 11:45:54 | INFO | EtlWorkerService | === Inicio Worker ETL (batch=779cfb82-c96d-418c-b849-57b23cbdcb52) ===
+2026-03-21 11:45:54 | INFO | EtlWorkerService | [SQL] Lotes ejecutados: 10/28
+2026-03-21 11:45:54 | INFO | EtlWorkerService | [SQL] Lotes ejecutados: 20/28
+2026-03-21 11:45:54 | INFO | EtlWorkerService | [SQL] Esquema aplicado correctamente en la base ProcesoETLDB.
+2026-03-21 11:45:54 | INFO | EtlWorkerService | [DataLoader] Tablas staging y auditoria limpiadas.
+2026-03-21 11:45:54 | INFO | EtlWorkerService | [CsvExtractor] Archivo customers.csv extraido con 5000 filas.
+2026-03-21 11:45:54 | INFO | EtlWorkerService | [CsvExtractor] Archivo products.csv extraido con 2000 filas.
+2026-03-21 11:45:54 | INFO | EtlWorkerService | [CsvExtractor] Archivo orders.csv extraido con 20000 filas.
+2026-03-21 11:45:54 | INFO | EtlWorkerService | [CsvExtractor] Archivo order_details.csv extraido con 60161 filas.
+2026-03-21 11:45:54 | INFO | EtlWorkerService | [DatabaseExtractor] Query orders_overview extrajo 20000 filas.
+2026-03-21 11:45:54 | INFO | EtlWorkerService | [DatabaseExtractor] Query customer_activity extrajo 5000 filas.
+2026-03-21 11:45:55 | INFO | EtlWorkerService | [ApiExtractor] Endpoint /comments extrajo 500 filas.
+2026-03-21 11:45:55 | INFO | EtlWorkerService | [DataLoader] Archivos temporales generados: 7
+2026-03-21 11:45:56 | INFO | EtlWorkerService | [DataLoader] 5000 filas cargadas en dbo.StgCsvExtract.
+2026-03-21 11:45:56 | INFO | EtlWorkerService | [DataLoader] 2000 filas cargadas en dbo.StgCsvExtract.
+2026-03-21 11:46:05 | INFO | EtlWorkerService | [DataLoader] 20000 filas cargadas en dbo.StgCsvExtract.
+2026-03-21 11:46:16 | INFO | EtlWorkerService | [DataLoader] 60161 filas cargadas en dbo.StgCsvExtract.
+2026-03-21 11:46:18 | INFO | EtlWorkerService | [DataLoader] 20000 filas cargadas en dbo.StgDbExtract.
+2026-03-21 11:46:18 | INFO | EtlWorkerService | [DataLoader] 5000 filas cargadas en dbo.StgDbExtract.
+2026-03-21 11:46:19 | INFO | EtlWorkerService | [DataLoader] 500 filas cargadas en dbo.StgApiExtract.
+2026-03-21 11:46:19 | INFO | EtlWorkerService | [DataLoader] Metricas de auditoria guardadas: 7
+2026-03-21 11:46:19 | INFO | EtlWorkerService | Datasets extraidos: 7
+2026-03-21 11:46:19 | INFO | EtlWorkerService | Total de filas extraidas: 112661
+2026-03-21 11:46:19 | INFO | EtlWorkerService | Errores detectados: 0
+2026-03-21 11:46:19 | INFO | EtlWorkerService | === Fin Worker ETL (batch=779cfb82-c96d-418c-b849-57b23cbdcb52) ===
+2026-03-30 19:28:12 | INFO | EtlWorkerService | Configuracion cargada desde C:\Users\kalco\OneDrive\Documents\Electiva 1 y 2\ProcesoEtl\config\settings.json
+2026-03-30 19:28:12 | INFO | EtlWorkerService | Base de datos objetivo: ProcesoETLDB
+2026-03-30 19:28:12 | INFO | EtlWorkerService | === Inicio Worker ETL (batch=863925c5-d62b-4b83-b9b9-48bf3a56a281) ===
+2026-03-30 19:28:13 | INFO | EtlWorkerService | [SQL] Lotes ejecutados: 10/28
+2026-03-30 19:28:14 | INFO | EtlWorkerService | [SQL] Lotes ejecutados: 20/28
+2026-03-30 19:28:14 | INFO | EtlWorkerService | [SQL] Esquema aplicado correctamente en la base ProcesoETLDB.
+2026-03-30 19:28:17 | INFO | EtlWorkerService | [DataLoader] Tablas staging y auditoria limpiadas.
+2026-03-30 19:28:17 | INFO | EtlWorkerService | [CsvExtractor] Archivo customers.csv extraido con 5000 filas.
+2026-03-30 19:28:17 | INFO | EtlWorkerService | [CsvExtractor] Archivo products.csv extraido con 2000 filas.
+2026-03-30 19:28:17 | INFO | EtlWorkerService | [CsvExtractor] Archivo orders.csv extraido con 20000 filas.
+2026-03-30 19:28:17 | INFO | EtlWorkerService | [CsvExtractor] Archivo order_details.csv extraido con 60161 filas.
+2026-03-30 19:28:18 | INFO | EtlWorkerService | [ApiExtractor] Endpoint /comments extrajo 500 filas.
+2026-03-30 19:28:57 | INFO | EtlWorkerService | [DatabaseExtractor] Query orders_overview extrajo 20000 filas.
+2026-03-30 19:28:57 | INFO | EtlWorkerService | [DatabaseExtractor] Query customer_activity extrajo 5000 filas.
+2026-03-30 19:28:57 | INFO | EtlWorkerService | [DataLoader] Archivos temporales generados: 7
+2026-03-30 19:29:06 | INFO | EtlWorkerService | [DataLoader] 5000 filas cargadas en dbo.StgCsvExtract.
+2026-03-30 19:29:09 | INFO | EtlWorkerService | [DataLoader] 2000 filas cargadas en dbo.StgCsvExtract.
+2026-03-30 19:30:10 | INFO | EtlWorkerService | [DataLoader] 20000 filas cargadas en dbo.StgCsvExtract.
+2026-04-13 11:55:23 | INFO | EtlWorkerService | Configuracion cargada desde C:\Users\kalco\OneDrive\Documents\Electiva 1 y 2\ProcesoEtl\config\settings.json
+2026-04-13 11:55:23 | INFO | EtlWorkerService | Base de datos objetivo: ProcesoETLDB
+2026-04-13 11:55:23 | INFO | EtlWorkerService | === Inicio Worker ETL (batch=6c626aca-a0e4-40c3-abcd-726bc467edb8) ===
+2026-04-13 11:55:25 | INFO | EtlWorkerService | [SQL] Lotes ejecutados: 10/28
+2026-04-13 11:55:25 | INFO | EtlWorkerService | [SQL] Lotes ejecutados: 20/28
+2026-04-13 11:55:26 | INFO | EtlWorkerService | [SQL] Esquema aplicado correctamente en la base ProcesoETLDB.
+2026-04-13 11:55:28 | INFO | EtlWorkerService | [DataLoader] Tablas staging y auditoria limpiadas.
+2026-04-13 11:55:29 | INFO | EtlWorkerService | [CsvExtractor] Archivo customers.csv extraido con 5000 filas.
+2026-04-13 11:55:29 | INFO | EtlWorkerService | [CsvExtractor] Archivo products.csv extraido con 2000 filas.
+2026-04-13 11:55:29 | INFO | EtlWorkerService | [CsvExtractor] Archivo orders.csv extraido con 20000 filas.
+2026-04-13 11:55:29 | INFO | EtlWorkerService | [CsvExtractor] Archivo order_details.csv extraido con 60161 filas.
+2026-04-13 11:55:30 | INFO | EtlWorkerService | [ApiExtractor] Endpoint /comments extrajo 500 filas.
+2026-04-13 11:56:06 | INFO | EtlWorkerService | [DatabaseExtractor] Query orders_overview extrajo 20000 filas.
+2026-04-13 11:56:06 | INFO | EtlWorkerService | [DatabaseExtractor] Query customer_activity extrajo 5000 filas.
+2026-04-13 11:56:07 | INFO | EtlWorkerService | [DataLoader] Archivos temporales generados: 7
+2026-04-13 11:56:20 | INFO | EtlWorkerService | [DataLoader] 5000 filas cargadas en dbo.StgCsvExtract.
+2026-04-13 11:56:24 | INFO | EtlWorkerService | [DataLoader] 2000 filas cargadas en dbo.StgCsvExtract.
+2026-04-13 11:56:42 | INFO | EtlWorkerService | [DataLoader] 20000 filas cargadas en dbo.StgCsvExtract.
+2026-04-13 11:57:03 | INFO | EtlWorkerService | [DataLoader] 60161 filas cargadas en dbo.StgCsvExtract.
+2026-04-13 11:57:19 | INFO | EtlWorkerService | [DataLoader] 20000 filas cargadas en dbo.StgDbExtract.
+2026-04-13 11:57:21 | INFO | EtlWorkerService | [DataLoader] 5000 filas cargadas en dbo.StgDbExtract.
+2026-04-13 11:57:21 | INFO | EtlWorkerService | [DataLoader] 500 filas cargadas en dbo.StgApiExtract.
+2026-04-13 11:57:21 | INFO | EtlWorkerService | [DataLoader] Metricas de auditoria guardadas: 7
+2026-04-13 11:57:21 | INFO | EtlWorkerService | Datasets extraidos: 7
+2026-04-13 11:57:21 | INFO | EtlWorkerService | Total de filas extraidas: 112661
+2026-04-13 11:57:21 | INFO | EtlWorkerService | Errores detectados: 0
+2026-04-13 11:57:21 | INFO | EtlWorkerService | === Fin Worker ETL (batch=6c626aca-a0e4-40c3-abcd-726bc467edb8) ===
+2026-04-13 11:59:55 | INFO | EtlWorkerService | Configuracion cargada desde C:\Users\kalco\OneDrive\Documents\Electiva 1 y 2\ProcesoEtl\config\settings.json
+2026-04-13 11:59:55 | INFO | EtlWorkerService | Base de datos objetivo: ProcesoETLDB
+2026-04-13 11:59:56 | INFO | EtlWorkerService | === Inicio Worker ETL (batch=fa447b7c-87a9-4eca-9df9-808f03c88368) ===
+2026-04-13 11:59:57 | INFO | EtlWorkerService | [SQL] Lotes ejecutados: 10/28
+2026-04-13 11:59:57 | INFO | EtlWorkerService | [SQL] Lotes ejecutados: 20/28
+2026-04-13 11:59:59 | INFO | EtlWorkerService | [SQL] Esquema aplicado correctamente en la base ProcesoETLDB.
+2026-04-13 12:00:01 | INFO | EtlWorkerService | [DataLoader] Tablas staging y auditoria limpiadas.
+2026-04-13 12:00:01 | INFO | EtlWorkerService | [CsvExtractor] Archivo customers.csv extraido con 5000 filas.
+2026-04-13 12:00:01 | INFO | EtlWorkerService | [CsvExtractor] Archivo products.csv extraido con 2000 filas.
+2026-04-13 12:00:01 | INFO | EtlWorkerService | [CsvExtractor] Archivo orders.csv extraido con 20000 filas.
+2026-04-13 12:00:01 | INFO | EtlWorkerService | [CsvExtractor] Archivo order_details.csv extraido con 60161 filas.
+2026-04-13 12:00:02 | INFO | EtlWorkerService | [ApiExtractor] Endpoint /comments extrajo 500 filas.
+2026-04-13 12:00:41 | INFO | EtlWorkerService | [DatabaseExtractor] Query orders_overview extrajo 20000 filas.
+2026-04-13 12:00:42 | INFO | EtlWorkerService | [DatabaseExtractor] Query customer_activity extrajo 5000 filas.
+2026-04-13 12:00:42 | INFO | EtlWorkerService | [DataLoader] Archivos temporales generados: 7
+2026-04-13 12:01:04 | INFO | EtlWorkerService | [DataLoader] 5000 filas cargadas en dbo.StgCsvExtract.
+2026-04-13 12:01:07 | INFO | EtlWorkerService | [DataLoader] 2000 filas cargadas en dbo.StgCsvExtract.
+2026-04-13 12:02:00 | INFO | EtlWorkerService | [DataLoader] 20000 filas cargadas en dbo.StgCsvExtract.
+2026-04-13 12:02:17 | INFO | EtlWorkerService | [DataLoader] 60161 filas cargadas en dbo.StgCsvExtract.
+2026-04-13 12:02:21 | INFO | EtlWorkerService | [DataLoader] 20000 filas cargadas en dbo.StgDbExtract.
+2026-04-13 12:02:22 | INFO | EtlWorkerService | [DataLoader] 5000 filas cargadas en dbo.StgDbExtract.
+2026-04-13 12:02:22 | INFO | EtlWorkerService | [DataLoader] 500 filas cargadas en dbo.StgApiExtract.
+2026-04-13 12:02:22 | INFO | EtlWorkerService | [DataLoader] Metricas de auditoria guardadas: 7
+2026-04-13 12:02:22 | INFO | EtlWorkerService | Datasets extraidos: 7
+2026-04-13 12:02:22 | INFO | EtlWorkerService | Total de filas extraidas: 112661
+2026-04-13 12:02:22 | INFO | EtlWorkerService | Errores detectados: 0
+2026-04-13 12:02:22 | INFO | EtlWorkerService | === Fin Worker ETL (batch=fa447b7c-87a9-4eca-9df9-808f03c88368) ===
+2026-04-13 12:15:31 | INFO | EtlWorkerService | Configuracion cargada desde C:\Users\kalco\OneDrive\Documents\Electiva 1 y 2\ProcesoEtl\config\settings.json
+2026-04-13 12:15:31 | INFO | EtlWorkerService | Base de datos objetivo: ProcesoETLDB
+2026-04-13 12:15:32 | INFO | EtlWorkerService | === Inicio Worker ETL (batch=1f0ce08a-9282-4c76-9a31-897fb89afed1) ===
+2026-04-13 12:15:34 | INFO | EtlWorkerService | [SQL] Lotes ejecutados: 10/28
+2026-04-13 12:15:35 | INFO | EtlWorkerService | [SQL] Lotes ejecutados: 20/28
+2026-04-13 12:15:36 | INFO | EtlWorkerService | [SQL] Esquema aplicado correctamente en la base ProcesoETLDB.
+2026-04-13 12:15:39 | INFO | EtlWorkerService | [DataLoader] Tablas staging y auditoria limpiadas.
+2026-04-13 12:15:39 | INFO | EtlWorkerService | [CsvExtractor] Archivo customers.csv extraido con 5000 filas.
+2026-04-13 12:15:39 | INFO | EtlWorkerService | [CsvExtractor] Archivo products.csv extraido con 2000 filas.
+2026-04-13 12:15:39 | INFO | EtlWorkerService | [CsvExtractor] Archivo orders.csv extraido con 20000 filas.
+2026-04-13 12:15:39 | INFO | EtlWorkerService | [CsvExtractor] Archivo order_details.csv extraido con 60161 filas.
+2026-04-13 12:15:41 | INFO | EtlWorkerService | [ApiExtractor] Endpoint /comments extrajo 500 filas.
+2026-04-13 12:16:16 | INFO | EtlWorkerService | [DatabaseExtractor] Query orders_overview extrajo 20000 filas.
+2026-04-13 12:16:17 | INFO | EtlWorkerService | [DatabaseExtractor] Query customer_activity extrajo 5000 filas.
+2026-04-13 12:16:17 | INFO | EtlWorkerService | [DataLoader] Archivos temporales generados: 7
+2026-04-13 12:16:37 | INFO | EtlWorkerService | [DataLoader] 5000 filas cargadas en dbo.StgCsvExtract.
+2026-04-13 12:16:40 | INFO | EtlWorkerService | [DataLoader] 2000 filas cargadas en dbo.StgCsvExtract.
+2026-04-13 12:17:03 | INFO | EtlWorkerService | [DataLoader] 20000 filas cargadas en dbo.StgCsvExtract.
+2026-04-13 12:17:19 | INFO | EtlWorkerService | [DataLoader] 60161 filas cargadas en dbo.StgCsvExtract.
+2026-04-13 12:17:23 | INFO | EtlWorkerService | [DataLoader] 20000 filas cargadas en dbo.StgDbExtract.
+2026-04-13 12:17:24 | INFO | EtlWorkerService | [DataLoader] 5000 filas cargadas en dbo.StgDbExtract.
+2026-04-13 12:17:24 | INFO | EtlWorkerService | [DataLoader] 500 filas cargadas en dbo.StgApiExtract.
+2026-04-13 12:17:24 | INFO | EtlWorkerService | [DataLoader] Metricas de auditoria guardadas: 7
+2026-04-13 12:17:24 | INFO | EtlWorkerService | Datasets extraidos: 7
+2026-04-13 12:17:24 | INFO | EtlWorkerService | Total de filas extraidas: 112661
+2026-04-13 12:17:24 | INFO | EtlWorkerService | Errores detectados: 0
+2026-04-13 12:17:24 | INFO | EtlWorkerService | === Fin Worker ETL (batch=1f0ce08a-9282-4c76-9a31-897fb89afed1) ===
+2026-04-13 12:24:02 | INFO | EtlWorkerService | Configuracion cargada desde C:\Users\kalco\OneDrive\Documents\Electiva 1 y 2\ProcesoEtl\config\settings.json
+2026-04-13 12:24:02 | INFO | EtlWorkerService | Base de datos objetivo: ProcesoETLDB
+2026-04-13 12:24:02 | INFO | EtlWorkerService | === Inicio Worker ETL (batch=42ad780f-a2d2-4a1d-989a-f5e7dad69373) ===
+2026-04-13 12:24:03 | INFO | EtlWorkerService | [SQL] Lotes ejecutados: 10/28
+2026-04-13 12:24:04 | INFO | EtlWorkerService | [SQL] Lotes ejecutados: 20/28
+2026-04-13 12:24:05 | INFO | EtlWorkerService | [SQL] Esquema aplicado correctamente en la base ProcesoETLDB.
+2026-04-13 12:24:06 | INFO | EtlWorkerService | [DataLoader] Tablas staging y auditoria limpiadas.
+2026-04-13 12:24:06 | INFO | EtlWorkerService | [CsvExtractor] Archivo customers.csv extraido con 5000 filas.
+2026-04-13 12:24:06 | INFO | EtlWorkerService | [CsvExtractor] Archivo products.csv extraido con 2000 filas.
+2026-04-13 12:24:06 | INFO | EtlWorkerService | [CsvExtractor] Archivo orders.csv extraido con 20000 filas.
+2026-04-13 12:24:07 | INFO | EtlWorkerService | [CsvExtractor] Archivo order_details.csv extraido con 60161 filas.
+2026-04-13 12:24:08 | INFO | EtlWorkerService | [ApiExtractor] Endpoint /comments extrajo 500 filas.
+2026-04-13 12:24:24 | INFO | EtlWorkerService | [DatabaseExtractor] Query orders_overview extrajo 20000 filas.
+2026-04-13 12:24:25 | INFO | EtlWorkerService | [DatabaseExtractor] Query customer_activity extrajo 5000 filas.
+2026-04-13 12:24:25 | INFO | EtlWorkerService | [DataLoader] Archivos temporales generados: 7
+2026-04-13 12:24:27 | INFO | EtlWorkerService | [DataLoader] 5000 filas cargadas en dbo.StgCsvExtract.
+2026-04-13 12:24:27 | INFO | EtlWorkerService | [DataLoader] 2000 filas cargadas en dbo.StgCsvExtract.
+2026-04-13 12:24:33 | INFO | EtlWorkerService | [DataLoader] 20000 filas cargadas en dbo.StgCsvExtract.
+2026-04-13 12:24:47 | INFO | EtlWorkerService | [DataLoader] 60161 filas cargadas en dbo.StgCsvExtract.
+2026-04-13 12:24:50 | INFO | EtlWorkerService | [DataLoader] 20000 filas cargadas en dbo.StgDbExtract.
+2026-04-13 12:24:51 | INFO | EtlWorkerService | [DataLoader] 5000 filas cargadas en dbo.StgDbExtract.
+2026-04-13 12:24:52 | INFO | EtlWorkerService | [DataLoader] 500 filas cargadas en dbo.StgApiExtract.
+2026-04-13 12:24:52 | INFO | EtlWorkerService | [DataLoader] Metricas de auditoria guardadas: 7
+2026-04-13 12:24:52 | INFO | EtlWorkerService | Datasets extraidos: 7
+2026-04-13 12:24:52 | INFO | EtlWorkerService | Total de filas extraidas: 112661
+2026-04-13 12:24:52 | INFO | EtlWorkerService | Errores detectados: 0
+2026-04-13 12:24:52 | INFO | EtlWorkerService | === Fin Worker ETL (batch=42ad780f-a2d2-4a1d-989a-f5e7dad69373) ===
