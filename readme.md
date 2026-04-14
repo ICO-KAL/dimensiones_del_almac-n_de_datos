@@ -177,11 +177,5 @@ Al finalizar el proceso, se imprime conteo de registros para:
 - Para operaciones DDL/DML directas se mantiene `pyodbc`.
 - Esta combinación evita warnings de compatibilidad y mantiene control transaccional.
 
-## Próximas mejoras sugeridas
-
-- Migrar todas las dimensiones a surrogate key explícita.
-- Fortalecer modelo estrella con llaves sustitutas de extremo a extremo.
-- Incorporar pruebas automáticas de calidad de datos.
-- Integrar orquestación programada (por ejemplo, Airflow o jobs de SQL Server).
 
 
